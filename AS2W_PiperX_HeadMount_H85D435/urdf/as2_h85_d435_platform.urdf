@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!-- Standalone AS2_H85_D435 platform. Root = platform CAD origin
+     (deck underside z=0).  Arm seat at (0.148,0,0.089), D435 datum
+     at (0.187,0,0.089). -->
+<robot name="as2_h85_d435_platform">
+  <!-- Full AS2_H85_D435 6061-T6 platform.  Frame = CAD origin (deck underside z=0). -->
+  <link name="h85_platform_link">
+    <inertial>
+      <origin xyz="-0.004607947 0.000002859 0.063080488" rpy="0 0 0" />
+      <mass value="1.678405575" />
+      <inertia ixx="0.009501968" ixy="0.000000286" ixz="-0.001367747" iyy="0.021943819" iyz="-0.000000114" izz="0.028227683" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./meshes/h85_platform.STL" />
+      </geometry>
+    <material name="Aluminium6061">
+      <color rgba="0.62 0.66 0.72 1" />
+    </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./meshes/h85_platform.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- D435 backplate extracted from AS2_H85_D435.step, 2.5 mm 6061-T6. -->
+  <link name="d435_bracket_link">
+    <inertial>
+      <origin xyz="0.016321948 0 0.009482389" rpy="0 0 0" />
+      <mass value="0.021938772" />
+      <inertia ixx="0.00002243" ixy="0" ixz="-0.000000888" iyy="0.000003288" iyz="0" izz="0.000021899" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./meshes/d435_bracket.STL" />
+      </geometry>
+    <material name="Aluminium6061">
+      <color rgba="0.72 0.74 0.78 1" />
+    </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./meshes/d435_bracket.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Intel RealSense D435 simplified envelope: 25 x 90 x 25 mm, 72 g. -->
+  <link name="d435_camera_link">
+    <inertial>
+      <origin xyz="0.012509032 0 0" rpy="0 0 0" />
+      <mass value="0.072" />
+      <inertia ixx="0.000050602" ixy="0" ixz="0" iyy="0.000007404" iyz="0" izz="0.00005069" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./meshes/d435_camera.STL" />
+      </geometry>
+    <material name="D435Shell">
+      <color rgba="0.12 0.13 0.15 1" />
+    </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0125 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.09 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="h85_platform_to_d435_bracket" type="fixed">
+    <parent link="h85_platform_link" />
+    <child link="d435_bracket_link" />
+    <origin xyz="0.187 0 0.089" rpy="0 0 0" />
+  </joint>
+  <joint name="d435_bracket_to_camera" type="fixed">
+    <parent link="d435_bracket_link" />
+    <child link="d435_camera_link" />
+    <origin xyz="0.0225 0 0.019" rpy="0 0 0" />
+  </joint>
+  <gazebo reference="h85_platform_link">
+    <mu1>0.6</mu1>
+    <mu2>0.45</mu2>
+    <kp>1000000</kp>
+    <kd>100</kd>
+  </gazebo>
+  <gazebo reference="d435_bracket_link">
+    <mu1>0.6</mu1>
+    <mu2>0.45</mu2>
+    <kp>1000000</kp>
+    <kd>100</kd>
+  </gazebo>
+  <gazebo reference="d435_camera_link">
+    <mu1>0.5</mu1>
+    <mu2>0.4</mu2>
+    <kp>1000000</kp>
+    <kd>100</kd>
+  </gazebo>
+</robot>
